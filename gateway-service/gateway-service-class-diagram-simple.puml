@@ -1,0 +1,45 @@
+@startuml Gateway_Service_Simple
+
+title Gateway Service - Diagramme de Classe Simplifié
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 14
+
+class AuthenticationFilter {
+    + apply(config): GatewayFilter
+    - validateToken(token): void
+}
+
+class RouteValidator {
+    - openApiEndpoints: List<String>
+    + isSecured(request): boolean
+}
+
+class JwtUtil {
+    + validateToken(token): void
+    + extractUsername(token): String
+    + extractRole(token): String
+}
+
+' Relations
+AuthenticationFilter --> RouteValidator
+AuthenticationFilter --> JwtUtil
+
+note right of AuthenticationFilter
+  Filtre qui intercepte les requêtes
+  et valide les tokens JWT
+end note
+
+note right of RouteValidator
+  Détermine quels endpoints
+  nécessitent une authentification
+end note
+
+note right of JwtUtil
+  Utilitaire pour valider
+  et extraire les informations
+  des tokens JWT
+end note
+
+@enduml
+

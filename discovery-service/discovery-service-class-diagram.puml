@@ -1,0 +1,160 @@
+@startuml Discovery_Service_Class_Diagram
+
+title Discovery Service (Eureka Server) - Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam packageStyle rectangle
+
+package "org.example.discovery" {
+    
+    ' ============================================
+    ' APPLICATION LAYER
+    ' ============================================
+    package "application" #LightBlue {
+        class DiscoveryServiceApplication <<SpringBootApplication>> {
+            + main(args: String[]): void
+        }
+    }
+}
+
+' ============================================
+' SPRING FRAMEWORK COMPONENTS
+' ============================================
+package "Spring Framework" #WhiteSmoke {
+    annotation SpringBootApplication
+    annotation EnableEurekaServer
+    class SpringApplication {
+        {static} + run(primarySource: Class, args: String[]): ConfigurableApplicationContext
+    }
+}
+
+' ============================================
+' SPRING CLOUD NETFLIX EUREKA
+' ============================================
+package "Spring Cloud Netflix Eureka" #AliceBlue {
+    annotation EnableEurekaServer
+    interface EurekaServer {
+        + registerService(serviceInfo: ServiceInfo): void
+        + deregisterService(serviceId: String): void
+        + getRegisteredServices(): List<ServiceInfo>
+        + heartbeat(serviceId: String): void
+    }
+    
+    class EurekaServerConfig {
+        + configureEurekaServer(): void
+    }
+    
+    class ServiceRegistry {
+        + register(registration: ServiceRegistration): void
+        + deregister(registration: ServiceRegistration): void
+    }
+}
+
+' ============================================
+' RELATIONSHIPS
+' ============================================
+DiscoveryServiceApplication ..> SpringBootApplication : annotated with
+DiscoveryServiceApplication ..> EnableEurekaServer : annotated with
+DiscoveryServiceApplication --> SpringApplication : uses
+DiscoveryServiceApplication ..> EurekaServer : enables
+
+' ============================================
+' NOTES
+' ============================================
+note right of DiscoveryServiceApplication
+  <b>@SpringBootApplication</b>
+  <b>@EnableEurekaServer</b>
+  
+  Main application class for the
+  Eureka Discovery Service
+  
+  <b>Port:</b> 8761
+  
+  <b>Dashboard URL:</b>
+  http://localhost:8761
+  
+  <b>Responsibilities:</b>
+  - Service registry and discovery
+  - Health monitoring of registered services
+  - Load balancing information
+  - Service instance management
+end note
+
+note bottom of EurekaServer
+  <b>Eureka Server Features:</b>
+  
+  - <b>Service Registration:</b>
+    Services register themselves
+    with the Eureka server
+  
+  - <b>Service Discovery:</b>
+    Clients query Eureka to find
+    available service instances
+  
+  - <b>Health Checks:</b>
+    Monitors service health via
+    heartbeat mechanism
+  
+  - <b>Load Balancing:</b>
+    Provides service instance list
+    for client-side load balancing
+  
+  - <b>High Availability:</b>
+    Can be configured in cluster
+    mode for redundancy
+end note
+
+note as N1
+  <b>Discovery Service Architecture</b>
+  
+  This service acts as the service
+  registry for the entire microservices
+  system using Netflix Eureka.
+  
+  <b>Registered Services:</b>
+  - auth-service
+  - restaurant-service
+  - reservation-service
+  - gateway-service
+  
+  <b>Configuration:</b>
+  - Standalone mode (single instance)
+  - Self-preservation mode enabled
+  - Default lease renewal interval: 30s
+  - Default lease expiration: 90s
+  
+  <b>Integration:</b>
+  - All microservices register with Eureka
+  - Gateway service uses Eureka for routing
+  - Feign clients use Eureka for service discovery
+end note
+
+' ============================================
+' CONFIGURATION EXAMPLE
+' ============================================
+note as ConfigExample
+  <b>Example application.yml:</b>
+  
+  server:
+    port: 8761
+  
+  eureka:
+    instance:
+      hostname: localhost
+    client:
+      register-with-eureka: false
+      fetch-registry: false
+      service-url:
+        defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  
+  <b>Note:</b>
+  register-with-eureka: false
+  fetch-registry: false
+  
+  These are set to false because this
+  is the Eureka server itself, not a client.
+end note
+
+@enduml
+

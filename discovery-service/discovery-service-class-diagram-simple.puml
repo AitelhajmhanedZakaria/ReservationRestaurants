@@ -1,0 +1,16 @@
+@startuml Discovery_Service_Simple
+
+title Discovery Service
+
+class DiscoveryServiceApplication {
+    + main()
+}
+
+note right
+  Eureka Server
+  Port: 8761
+  Registre des services
+end note
+
+@enduml
+

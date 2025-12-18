@@ -1,0 +1,24 @@
+package org.example.reservation.config;
+
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.Contact;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class OpenApiConfig {
+
+    @Bean
+    public OpenAPI reservationServiceOpenAPI() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("Reservation Service API")
+                        .description("API for managing restaurant reservations")
+                        .version("1.0.0")
+                        .contact(new Contact()
+                                .name("Reservation Service")
+                                .email("support@reservation.com")));
+    }
+}
+

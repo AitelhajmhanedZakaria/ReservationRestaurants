@@ -1,0 +1,51 @@
+.reservation-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px - 300px);
+    /* Adjust based on navbar/footer height roughly */
+}
+
+.reservation-container {
+    max-width: 600px;
+    width: 100%;
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+
+.reservation-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.reservation-header h2 {
+    font-size: 2rem;
+    margin-bottom: var(--space-xs);
+    background: linear-gradient(to right, #f43f5e, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.reservation-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.form-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: var(--space-xs) 0;
+}
+
+.mt-4 {
+    margin-top: 1rem;
+}

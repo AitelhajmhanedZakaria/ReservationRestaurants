@@ -1,0 +1,66 @@
+@startuml Reservation_Service_Simple
+
+title Reservation Service - Diagramme de Classe Simplifié
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 14
+
+class Reservation {
+    - id: String
+    - restaurantId: Long
+    - customerName: String
+    - reservationTime: LocalDateTime
+    - numberOfGuests: int
+    - username: String
+}
+
+class RestaurantDTO {
+    - id: Long
+    - name: String
+    - address: String
+    - type: String
+    - rating: Double
+}
+
+class ReservationController {
+    + getAvailableRestaurants(): List<RestaurantDTO>
+    + createReservation(reservation): Reservation
+    + getAllReservations(): List<Reservation>
+    + getUserReservations(username): List<Reservation>
+    + updateReservation(id, reservation): Reservation
+    + cancelReservation(id): void
+}
+
+class ReservationService {
+    + getAllRestaurants(): List<RestaurantDTO>
+    + makeReservation(reservation): Reservation
+    + getReservations(): List<Reservation>
+    + getReservationsByUsername(username): List<Reservation>
+    + updateReservation(id, reservation): Reservation
+    + cancelReservation(id): void
+}
+
+interface ReservationRepository {
+    + findAll(): List<Reservation>
+    + findById(id): Reservation
+    + findByUsername(username): List<Reservation>
+    + save(reservation): Reservation
+    + delete(reservation): void
+}
+
+interface RestaurantClient {
+    + getAllRestaurants(): List<RestaurantDTO>
+    + getRestaurantById(id): RestaurantDTO
+}
+
+' Relations
+ReservationController --> ReservationService
+ReservationService --> ReservationRepository
+ReservationService --> RestaurantClient
+ReservationService --> Reservation
+ReservationService --> RestaurantDTO
+ReservationRepository --> Reservation
+RestaurantClient --> RestaurantDTO
+
+@enduml
+
